@@ -201,75 +201,13 @@ body {
     transform: scale(0.95);
 }
 
-.btn-news {
-    background: rgba(255, 0, 0, 0.12);
-    color: #ff3333;
-    border: 1px solid rgba(255, 0, 0, 0.2);
-}
-.btn-news:hover {
-    background: rgba(255, 0, 0, 0.25);
-    transform: scale(1.05);
-}
-
-.btn-shop {
-    background: rgba(255, 106, 0, 0.15);
-    color: #ffaa00;
-    border: 1px solid rgba(255, 106, 0, 0.2);
-}
-.btn-shop:hover {
-    background: rgba(255, 106, 0, 0.25);
-    transform: scale(1.05);
-}
-
-.btn-team {
-    background: rgba(0, 255, 100, 0.10);
-    color: #66ffaa;
-    border: 1px solid rgba(0, 255, 100, 0.15);
-}
-.btn-team:hover {
-    background: rgba(0, 255, 100, 0.20);
-    transform: scale(1.05);
-}
-
-.btn-gallery {
-    background: rgba(255, 100, 200, 0.12);
-    color: #ff88dd;
-    border: 1px solid rgba(255, 100, 200, 0.15);
-}
-.btn-gallery:hover {
-    background: rgba(255, 100, 200, 0.25);
-    transform: scale(1.05);
-}
-
-.btn-webpc {
-    background: rgba(140, 100, 255, 0.12);
-    color: #bb99ff;
-    border: 1px solid rgba(140, 100, 255, 0.18);
-}
-.btn-webpc:hover {
-    background: rgba(140, 100, 255, 0.25);
-    transform: scale(1.05);
-}
-
-.btn-test {
-    background: rgba(0, 200, 255, 0.15);
-    color: #00ddff;
-    border: 1px solid rgba(0, 200, 255, 0.2);
-}
-.btn-test:hover {
-    background: rgba(0, 200, 255, 0.30);
-    transform: scale(1.05);
-}
-
-.btn-status {
-    background: rgba(0, 200, 255, 0.15);
-    color: #00ddff;
-    border: 1px solid rgba(0, 200, 255, 0.2);
-}
-.btn-status:hover {
-    background: rgba(0, 200, 255, 0.3);
-    transform: scale(1.05);
-}
+/* رنگ‌ها فقط tint می‌دهند — خود شیشه را Liquid Glass (پایین فایل) می‌سازد */
+.btn-news { --lg-tint: #ff383c; color: var(--lg-tint); }
+.btn-shop { --lg-tint: #ff6a00; color: var(--lg-tint); }
+.btn-team { --lg-tint: #30d158; color: var(--lg-tint); }
+.btn-gallery { --lg-tint: #ff3b9a; color: var(--lg-tint); }
+.btn-webpc { --lg-tint: #7c3aed; color: var(--lg-tint); }
+.btn-test, .btn-status { --lg-tint: #0091ff; color: var(--lg-tint); }
 
 /* ========== دکمه آنالیز (جدید) ========== */
 .btn-analysis {
