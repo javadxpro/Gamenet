@@ -575,3 +575,46 @@ document.addEventListener('DOMContentLoaded', function() {
         registerBtn.addEventListener('click', registerUser);
     }
 });
+
+// ============================================================
+//  Liquid Glass — تعامل دکمه‌ها (برگرفته از glisse: usePress + useRefraction)
+//  منبع: https://github.com/0kzh/glisse — MIT License
+//  - نگه‌داشتن نور شعاعی زیر اشاره‌گر (--lg-x/--lg-y)
+//  - حالت فشرده [data-pressed] برای بازتاب فوری (بدون تاخیر transition)
+// ============================================================
+(function() {
+  const BTN_SEL = '.btn, .type-btn, .add-to-cart, .checkout-btn, .copy-btn, .remove-btn, .calendar-nav-btn, .menu-btn, .user-btn, .cart-icon, .filter-btn, .btn-analysis, .btn-account, .rotate-toggle-btn, .back-link, .password-box .btn-confirm, .password-box .btn-cancel, .modal-content button, .quantity-control button, .lg-glass[data-interactive]';
+  function setPos(el, e) {
+    const r = el.getBoundingClientRect();
+    const x = ((e.clientX - r.left) / r.width) * 100;
+    const y = ((e.clientY - r.top) / r.height) * 100;
+    el.style.setProperty('--lg-x', x + '%');
+    el.style.setProperty('--lg-y', y + '%');
+  }
+  function attach(el) {
+    if (el._lgAttached) return;
+    el._lgAttached = true;
+    el.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' || e.pointerType === 'pen') setPos(el, e); });
+    el.addEventListener('pointerenter', (e) => setPos(el, e));
+    el.addEventListener('pointerdown', (e) => { setPos(el, e); el.setAttribute('data-pressed', ''); });
+    const clear = () => el.removeAttribute('data-pressed');
+    el.addEventListener('pointerup', clear);
+    el.addEventListener('pointerleave', clear);
+    el.addEventListener('pointercancel', clear);
+    el.addEventListener('blur', clear);
+  }
+  function init() {
+    document.querySelectorAll(BTN_SEL).forEach(attach);
+  }
+  try {
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+  } catch {}
+  // برای محتوای پویا (سبد خرید) — فقط اگر MutationObserver در دسترس باشد (تست vm آن را ندارد)
+  try {
+    if (typeof MutationObserver !== 'undefined' && document.documentElement) {
+      const obs = new MutationObserver(() => init());
+      obs.observe(document.documentElement, { childList: true, subtree: true });
+    }
+  } catch {}
+})();
