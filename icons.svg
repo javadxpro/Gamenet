@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
   <!--
     آیکون‌های اختصاصی گیم‌نت
-    استفاده: <svg class="gi" aria-hidden="true"><use href="icons.svg#ic-gamepad"></use></svg>
+    استفاده: <svg class="gi" aria-hidden="true"><use href="#ic-gamepad"></use></svg>
     رنگ اصلی از currentColor و رنگ تأکید از متغیر gi-accent (پیش‌فرض: نارنجی گیم‌نت)
   -->
 

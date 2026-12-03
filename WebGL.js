@@ -68,9 +68,19 @@ updateFPS();
     // ============================================================
 
     const textureLoader = new THREE.TextureLoader();
-    const imageUrl = 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80';
+    const imageUrl = 'vendor/skybox-placeholder.jpg';
+    // آفلاین: اگر تصویر خارجی/محلی لود نشد، گرادیانت داخلی ساخته می‌شود (بدون وابستگی)
 
-    textureLoader.load(imageUrl, function(texture) {
+    // Skybox آفلاین: اول vendor/skybox-placeholder.jpg، اگر نبود گرادیانت داخلی (بدون اینترنت)
+    function createFallbackSkyTexture() {
+        const c = document.createElement('canvas'); c.width = 512; c.height = 512;
+        const g = c.getContext('2d');
+        const grd = g.createLinearGradient(0, 0, 0, 512);
+        grd.addColorStop(0, '#0a0a1a'); grd.addColorStop(0.5, '#1a1a3a'); grd.addColorStop(1, '#050510');
+        g.fillStyle = grd; g.fillRect(0, 0, 512, 512);
+        return new THREE.CanvasTexture(c);
+    }
+    function addSky(texture) {
         const skyGeo = new THREE.SphereGeometry(900, 32, 32);
         const skyMat = new THREE.MeshPhongMaterial({
             map: texture,
@@ -81,7 +91,8 @@ updateFPS();
         const sky = new THREE.Mesh(skyGeo, skyMat);
         sky.position.set(0, 0, 0);
         scene.add(sky);
-    });
+    }
+    textureLoader.load(imageUrl, addSky, undefined, function() { addSky(createFallbackSkyTexture()); });
 
     // ============================================================
     //  نورها

@@ -34,3 +34,15 @@ jobs:
 
       - name: Check inline scripts in HTML
         run: node scripts/check-inline-js.mjs
+
+      - name: Cart & auth logic smoke tests
+        run: node scripts/check-cart.mjs
+
+      - name: Game pages up to date with games.json
+        run: node scripts/build-game-pages.mjs --check
+
+      - name: Buy-flow (platform/version/capacity) checks
+        run: node scripts/check-buy-flow.mjs
+
+      - name: Offline (no CDN) check
+        run: node scripts/check-offline.mjs

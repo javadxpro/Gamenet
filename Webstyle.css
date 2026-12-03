@@ -121,7 +121,8 @@ body {
     position: relative;
 }
 
-.logo h1 {
+.logo h1,
+.logo .logo-text {
     font-size: 1.4rem;
     font-weight: bold;
     background: linear-gradient(90deg, 
@@ -140,7 +141,8 @@ body {
     animation: trainOnTextRightToLeft 4s linear infinite;
 }
 
-.logo h1:hover {
+.logo h1:hover,
+.logo .logo-text:hover {
     animation: trainOnTextLeftToRight 1.5s linear infinite;
 }
 
@@ -1065,7 +1067,8 @@ footer {
     margin-bottom: 2rem;
 }
 
-.team-header .logo h1 {
+.team-header .logo h1,
+.logo .logo-text {
     font-size: 2rem;
     background: linear-gradient(90deg, #ffffff 0%, #ff6a00 50%, #ffffff 100%);
     background-size: 300% auto;
@@ -2084,7 +2087,8 @@ footer {
     .container {
         padding: 0.3rem;
     }
-    .team-header .logo h1 {
+    .team-header .logo h1,
+.logo .logo-text {
         font-size: 1.4rem;
     }
     .team-info-table {
@@ -2454,111 +2458,568 @@ footer {
 }
 
 /* ============================================================
-   حالت شیشه‌ای نرم دکمه‌ها (soft glassmorphism)
+   دکمه‌های Liquid Glass — بازنویسی با منابع glisse (0kzh/glisse)
+   مرجع: https://github.com/0kzh/glisse — MIT License
+   اقتباس برای تم تیره گیم‌نت ( #0a0a0f ) با حفظ رنگ‌های برند
    ============================================================ */
 
-/* لایه‌ی پایه: مه‌آلودگی + براقیت + حلقه‌ی نور درونی */
+/* --- متغیرهای Liquid Glass — تم تیره glisse (سازگار با پس‌زمینه تیره گیم‌نت) --- */
+:root {
+  --lg-foreground: rgb(255 255 255);
+  --lg-muted: rgb(235 235 245 / 0.6);
+  --lg-glass: rgb(40 40 40 / 0.62);
+  --lg-sidebar-glass: rgb(19 19 19 / 0.62);
+  --lg-glass-active: rgb(70 70 70 / 0.62);
+  --lg-glass-clear: rgb(255 255 255 / 0.12);
+  --lg-glass-clear-active: rgb(255 255 255 / 0.24);
+  --lg-edge: rgb(255 255 255 / 0.08);
+  --lg-drop: rgb(0 0 0 / 0.38);
+  --lg-selection: rgb(255 255 255 / 0.145);
+  --lg-surface: rgb(28 28 31 / 0.86);
+  --lg-surface-edge: rgb(255 255 255 / 0.13);
+  --lg-shadow: rgb(0 0 0 / 0.38);
+  --lg-highlight: rgb(235 235 245 / 0.13);
+  --lg-hover: rgb(255 255 255 / 0.1);
+  --lg-separator: rgb(235 235 245 / 0.16);
+  --lg-destructive: #ff4245;
+  --lg-track: rgb(235 235 245 / 0.3);
+  --lg-rail: rgb(255 255 255 / 0.1);
+  --lg-within: rgb(255 255 255 / 0.09);
+  --lg-within-active: rgb(255 255 255 / 0.17);
+  --lg-dialog-action: rgb(255 255 255 / 0.15);
+  --lg-dialog-action-active: rgb(255 255 255 / 0.24);
+  --lg-on: #30d158;
+  --lg-fill: #0088ff;
+  --lg-ring: rgb(255 255 255 / 0.5);
+  --lg-lens-shine: 1;
+  --lg-rim-shine: 0.13;
+  --lg-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --lg-field-glass: rgb(110 110 110 / 0.35);
+  --lg-field-glass-active: rgb(150 150 150 / 0.4);
+  --lg-field-saturate: 1.7;
+  --lg-field-gain: 1.1;
+  --lg-field-shine: 0.27;
+  --lg-field-outline: rgb(0 0 0 / 0.2);
+  --lg-field-shade: rgb(0 0 0 / 0.2);
+  --lg-field-inner: transparent;
+  --lg-placeholder: rgb(255 255 255 / 0.66);
+  --lg-input-clear: rgb(255 255 255 / 0.55);
+  --lg-vibrant: rgb(124 124 124);
+  --lg-vibrant-blend: plus-lighter;
+  --lg-vibrant-icon: 0.65;
+  --lg-corner-shape: round;
+}
+
+/* --- پایه شیشه — دقیقا از glisse/src/styles.css بخش .lg-glass --- */
+.lg-glass {
+  position: relative;
+  background-color: var(--lg-glass);
+  background-image: var(--lg-rim, none);
+  background-size: 100% 100%;
+  --lg-finish: brightness(var(--lg-gain, 1)) saturate(var(--lg-saturate, 1.5));
+  -webkit-backdrop-filter: blur(var(--lg-blur, 16px)) var(--lg-filter, var(--lg-finish));
+  backdrop-filter: blur(var(--lg-blur, 16px)) var(--lg-filter, var(--lg-finish));
+  box-shadow: inset 0 0 0 0.5px var(--lg-edge), 0 1px 3px var(--lg-drop);
+}
+.lg-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(circle 240px at var(--lg-x, 50%) var(--lg-y, 50%), rgb(255 255 255 / 0.035), rgb(255 255 255 / 0.025) 50%, transparent);
+  opacity: 0;
+  transition: opacity 220ms ease-in-out;
+}
+.lg-glass[data-pressed]::after { opacity: 1; transition-duration: 0s; }
+.lg-glass[data-variant="regular"] { --lg-blur: 16px; }
+.lg-glass[data-variant="clear"] { --lg-blur: 0.5px; background-color: var(--lg-glass-clear); }
+
+/* --- سایز کنترل‌ها از glisse --- */
+:is(.btn, .type-btn, .add-to-cart, .checkout-btn, .copy-btn, .remove-btn, .calendar-nav-btn, .menu-btn, .user-btn, .cart-icon, .filter-btn, .btn-analysis, .btn-account, .rotate-toggle-btn)[data-size="sm"] {
+  --lg-control-size: 28px; --lg-control-pad: 12px; --lg-control-font: 13px;
+}
+:is(.btn, .type-btn, .add-to-cart, .checkout-btn, .copy-btn, .remove-btn, .calendar-nav-btn, .menu-btn, .user-btn, .cart-icon, .filter-btn, .btn-analysis, .btn-account, .rotate-toggle-btn)[data-size="md"] {
+  --lg-control-size: 32px; --lg-control-pad: 14px; --lg-control-font: 13px;
+}
+:is(.btn, .type-btn, .add-to-cart, .checkout-btn, .copy-btn, .remove-btn, .calendar-nav-btn, .menu-btn, .user-btn, .cart-icon, .filter-btn, .btn-analysis, .btn-account, .rotate-toggle-btn)[data-size="lg"] {
+  --lg-control-size: 40px; --lg-control-pad: 16px; --lg-control-font: 14px;
+}
+
+/* --- استایل پایه دکمه Liquid Glass — اقتباس مستقیم از .lg-button در glisse --- */
 .btn,
-.back-link,
-.bottom-nav a,
 .type-btn,
 .add-to-cart,
 .checkout-btn,
 .copy-btn,
 .remove-btn,
-.quantity-control button,
-.modal-content button,
-.sub-card,
-.gift-card,
-.offer-card,
-.channel-item a,
 .calendar-nav-btn,
-.side-cat,
+.menu-btn,
+.user-btn,
+.cart-icon,
+.filter-btn,
+.btn-analysis,
+.btn-account,
+.rotate-toggle-btn,
+.back-link,
 .password-box .btn-confirm,
-.password-box .btn-cancel {
-    backdrop-filter: blur(14px) saturate(1.35);
-    -webkit-backdrop-filter: blur(14px) saturate(1.35);
-    background-image: linear-gradient(165deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.03) 42%, rgba(255, 255, 255, 0) 68%);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), inset 0 0 0 1px rgba(255, 255, 255, 0.05), 0 6px 18px rgba(0, 0, 0, 0.30);
-    transition: transform 0.25s cubic-bezier(0.34, 1.3, 0.64, 1), box-shadow 0.25s, background-image 0.25s, border-color 0.25s, filter 0.25s, color 0.25s;
+.password-box .btn-cancel,
+.modal-content button,
+.quantity-control button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: var(--lg-control-size, 40px);
+  padding: 0 var(--lg-control-pad, 16px);
+  border: 0;
+  border-radius: calc(var(--lg-control-size, 40px) / 2);
+  color: var(--lg-foreground);
+  font: inherit;
+  font-size: var(--lg-control-font, 13px);
+  font-weight: 600;
+  font-family: 'Vazirmatn', system-ui, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  position: relative;
+  background-color: var(--lg-glass);
+  background-image: var(--lg-rim, none);
+  background-size: 100% 100%;
+  --lg-finish: brightness(var(--lg-gain, 1)) saturate(var(--lg-saturate, 1.5));
+  -webkit-backdrop-filter: blur(var(--lg-blur, 16px)) var(--lg-filter, var(--lg-finish));
+  backdrop-filter: blur(var(--lg-blur, 16px)) var(--lg-filter, var(--lg-finish));
+  /* rim نورانی بالا/پایین + hairline — مثل .lg-button.lg-glass[data-rim] */
+  box-shadow: inset 0 4px 10px var(--lg-field-inner), 0 0 0 0.5px var(--lg-field-outline), 1.5px 0 0 -0.5px var(--lg-field-shade), -1.5px 0 0 -0.5px var(--lg-field-shade), 0 1px 3px var(--lg-drop);
+  transition: background-color 200ms var(--lg-ease), transform 200ms var(--lg-ease), box-shadow 200ms var(--lg-ease), filter 200ms var(--lg-ease);
+  /* متغیرهای فیلد — هویت اصلی دکمه glisse */
+  --lg-glass: var(--lg-field-glass);
+  --lg-glass-active: var(--lg-field-glass-active);
+  --lg-saturate: var(--lg-field-saturate);
+  --lg-gain: var(--lg-field-gain);
+  --lg-rim-shine: var(--lg-field-shine);
+  --lg-blur: 16px;
 }
 
-/* پنل‌ها و کارت‌ها: پس‌زمینه‌ی نیمه‌شفاف تا اثر شیشه واقعی دیده شود */
-.sub-card,
-.gift-card,
-.offer-card,
-.cart-summary,
-.order-code,
-.empty-cart {
-    background-color: rgba(17, 17, 24, 0.58);
+/* حلقه نور متحرک زیر اشاره‌گر — از glisse */
+.btn::after,
+.type-btn::after,
+.add-to-cart::after,
+.checkout-btn::after,
+.copy-btn::after,
+.remove-btn::after,
+.calendar-nav-btn::after,
+.menu-btn::after,
+.user-btn::after,
+.cart-icon::after,
+.filter-btn::after,
+.btn-analysis::after,
+.btn-account::after,
+.rotate-toggle-btn::after,
+.back-link::after,
+.password-box .btn-confirm::after,
+.password-box .btn-cancel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(circle 240px at var(--lg-x, 50%) var(--lg-y, 50%), rgb(255 255 255 / 0.035), rgb(255 255 255 / 0.025) 50%, transparent);
+  opacity: 0;
+  transition: opacity 220ms ease-in-out;
 }
-.modal-content {
-    background-color: rgba(26, 26, 46, 0.75);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 20px 60px rgba(0, 0, 0, 0.55);
-}
-.modal-content input {
-    background-color: rgba(10, 10, 15, 0.65);
+.btn[data-pressed]::after,
+.type-btn[data-pressed]::after,
+.add-to-cart[data-pressed]::after,
+.checkout-btn[data-pressed]::after,
+.copy-btn[data-pressed]::after,
+.remove-btn[data-pressed]::after,
+.calendar-nav-btn[data-pressed]::after,
+.menu-btn[data-pressed]::after,
+.user-btn[data-pressed]::after,
+.cart-icon[data-pressed]::after,
+.filter-btn[data-pressed]::after,
+.btn-analysis[data-pressed]::after,
+.btn-account[data-pressed]::after,
+.rotate-toggle-btn[data-pressed]::after {
+  opacity: 1; transition-duration: 0s;
 }
 
-/* همرای نوار پایین (fixed) که روی محتوا می‌نشیند: شیشه واقعی */
+/* hover / active — دقیقا مثل glisse */
+.btn:active, .btn[data-pressed],
+.type-btn:active, .type-btn[data-pressed],
+.add-to-cart:active, .add-to-cart[data-pressed],
+.checkout-btn:active, .checkout-btn[data-pressed],
+.copy-btn:active, .copy-btn[data-pressed],
+.calendar-nav-btn:active, .calendar-nav-btn[data-pressed],
+.menu-btn:active, .menu-btn[data-pressed],
+.user-btn:active, .user-btn[data-pressed],
+.cart-icon:active, .cart-icon[data-pressed],
+.filter-btn:active, .filter-btn[data-pressed],
+.btn-analysis:active, .btn-analysis[data-pressed],
+.btn-account:active, .btn-account[data-pressed],
+.rotate-toggle-btn:active, .rotate-toggle-btn[data-pressed],
+.back-link:active, .back-link[data-pressed] {
+  background-color: var(--lg-glass-active);
+  transition-duration: 0s;
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover, .type-btn:hover, .add-to-cart:hover, .checkout-btn:hover, .copy-btn:hover, .calendar-nav-btn:hover, .menu-btn:hover, .user-btn:hover, .cart-icon:hover, .filter-btn:hover, .btn-analysis:hover, .btn-account:hover, .rotate-toggle-btn:hover, .back-link:hover {
+    background-color: var(--lg-glass-active);
+  }
+}
+
+/* a11y focus — از glisse */
+.btn:focus-visible, .type-btn:focus-visible, .add-to-cart:focus-visible, .checkout-btn:focus-visible, .copy-btn:focus-visible, .remove-btn:focus-visible, .calendar-nav-btn:focus-visible, .menu-btn:focus-visible, .user-btn:focus-visible, .cart-icon:focus-visible, .filter-btn:focus-visible, .btn-analysis:focus-visible, .btn-account:focus-visible, .rotate-toggle-btn:focus-visible, .back-link:focus-visible, .password-box .btn-confirm:focus-visible, .password-box .btn-cancel:focus-visible {
+  outline: 2px solid var(--lg-ring);
+  outline-offset: 2px;
+}
+
+/* disabled */
+.btn:disabled, .type-btn:disabled, .add-to-cart:disabled, .checkout-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+  pointer-events: none;
+}
+
+/* --- نگاشت رنگ‌های برند گیم‌نت به --lg-tint (جایگزین کلاس‌های قدیمی btn-*) --- */
+/* glisse: [data-tint] رنگ لیبل را tint می‌کند، نه پس‌زمینه — پس‌زمینه همچنان شیشه می‌ماند */
+.btn-news, .btn.btn-news { --lg-tint: var(--lg-destructive); color: var(--lg-tint); }
+.btn-shop, .btn.btn-shop { --lg-tint: #ff6a00; color: var(--lg-tint); }
+.btn-team, .btn.btn-team { --lg-tint: #30d158; color: var(--lg-tint); }
+.btn-gallery, .btn.btn-gallery { --lg-tint: #ff3b9a; color: var(--lg-tint); }
+.btn-webpc, .btn.btn-webpc { --lg-tint: #7c3aed; color: var(--lg-tint); }
+.btn-test, .btn.btn-test, .btn-status, .btn.btn-status { --lg-tint: #0091ff; color: var(--lg-tint); }
+.btn-analysis { --lg-tint: #ff3b9a; color: var(--lg-tint); }
+/* همه دکمه‌های tint — پس‌زمینه شیشه بماند (رفتار اصلی glisse) */
+.btn[data-tint], .btn-shop[data-tint], .btn-news[data-tint], .btn-team[data-tint], .btn-gallery[data-tint], .btn-webpc[data-tint], .btn-test[data-tint], .btn-status[data-tint] {
+  background-color: var(--lg-glass);
+}
+
+/* --- حالت پر شده (filled) — برای CTA های اصلی: افزودن به سبد، پرداخت، تایید --- */
+/* glisse: [data-variant="filled"] پس‌زمینه = tint و متن سفید */
+.add-to-cart,
+.checkout-btn,
+.copy-btn,
+.password-box .btn-confirm,
+.modal-content button {
+  --lg-button-fill: var(--lg-tint, var(--lg-fill));
+  color: #fff;
+  background-color: var(--lg-button-fill);
+  --lg-glass: var(--lg-tint, var(--lg-fill));
+  font-weight: 700;
+}
+.add-to-cart { --lg-tint: #ff6a00; --lg-button-fill: var(--lg-tint); }
+.checkout-btn { --lg-tint: #30d158; --lg-button-fill: var(--lg-tint); }
+.copy-btn { --lg-tint: #ff6a00; --lg-button-fill: var(--lg-tint); font-size: 12px; height: 32px; --lg-control-size: 32px; }
+.password-box .btn-confirm { --lg-tint: #ff6a00; --lg-button-fill: var(--lg-tint); }
+.modal-content button { --lg-tint: #ff6a00; --lg-button-fill: var(--lg-tint); }
+
+.add-to-cart:active, .add-to-cart[data-pressed],
+.checkout-btn:active, .checkout-btn[data-pressed],
+.copy-btn:active, .copy-btn[data-pressed] {
+  background-color: color-mix(in srgb, var(--lg-button-fill) 85%, #000);
+}
+@media (hover: hover) and (pointer: fine) {
+  .add-to-cart:hover, .checkout-btn:hover, .copy-btn:hover, .password-box .btn-confirm:hover, .modal-content button:hover {
+    background-color: color-mix(in srgb, var(--lg-button-fill) 88%, #fff);
+  }
+}
+
+/* --- دکمه خطر (حذف) — destructive glisse: شیشه قرمز + متن سفید --- */
+.remove-btn {
+  --lg-tint: var(--lg-destructive);
+  --lg-button-fill: color-mix(in srgb, var(--lg-tint) 86%, transparent);
+  color: #fff;
+  background-color: var(--lg-button-fill);
+  width: var(--lg-control-size, 32px);
+  height: var(--lg-control-size, 32px);
+  padding: 0;
+  border-radius: 50%;
+  font-size: 14px;
+}
+.remove-btn:active, .remove-btn[data-pressed] { background-color: color-mix(in srgb, var(--lg-button-fill) 85%, #000); }
+
+/* --- دکمه انتخاب نوع (type-btn) — نقش SegmentedControl glisse --- */
+.type-btn {
+  --lg-control-size: 36px;
+  font-size: 13px;
+  /* حالت عادی: شیشه خنثی */
+}
+.type-btn.selected, .type-btn[aria-selected="true"] {
+  --lg-glass: rgb(255 255 255 / 0.92);
+  --lg-glass-active: rgb(255 255 255 / 0.96);
+  color: #0a0a0f;
+  font-weight: 700;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.9), 0 2px 8px rgb(0 0 0 / 0.22);
+}
+.type-btn.disabled, .type-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+  pointer-events: none;
+}
+
+/* دکمه‌های کوچک هدر (menu, user, cart) — اندازه md دایره‌ای */
+.menu-btn, .user-btn, .cart-icon {
+  width: var(--lg-control-size, 38px);
+  height: var(--lg-control-size, 38px);
+  padding: 0;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  flex: none;
+}
+
+/* quantity control — دکمه‌های + / - داخل سبد */
+.quantity-control button {
+  --lg-control-size: 28px;
+  width: var(--lg-control-size);
+  height: var(--lg-control-size);
+  padding: 0;
+  border-radius: 50%;
+  font-size: 16px;
+  font-weight: 700;
+  --lg-tint: #ff6a00;
+  color: var(--lg-tint);
+  background-color: var(--lg-glass);
+}
+.quantity-control button:active { background-color: var(--lg-glass-active); }
+
+/* filter / calendar nav — سایز sm */
+.filter-btn { --lg-control-size: 32px; font-size: 13px; }
+.filter-btn.active, .filter-btn[aria-selected="true"] {
+  background-color: var(--lg-glass-active);
+  color: var(--lg-foreground);
+  box-shadow: inset 0 0 0 1px var(--lg-edge), 0 1px 3px var(--lg-drop);
+}
+.calendar-nav-btn { --lg-control-size: 32px; --lg-tint: #ff6a00; color: var(--lg-tint); font-size: 13px; }
+
+/* back-link — شبیه btn glass با tint نارنجی */
+.back-link {
+  --lg-tint: #ff6a00;
+  color: var(--lg-tint);
+  gap: 6px;
+  padding-inline: 14px;
+  text-decoration: none;
+  font-weight: 700;
+}
+.back-link i { color: var(--lg-tint); }
+
+/* کارت‌های کناری و bottom-nav لینک‌ها — حس شیشه‌ای ملایم (نه دکمه اصلی) */
 .bottom-nav {
-    background: rgba(17, 17, 24, 0.72);
-    backdrop-filter: blur(18px) saturate(1.4);
-    -webkit-backdrop-filter: blur(18px) saturate(1.4);
-    border-top: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(17, 17, 24, 0.72);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+.bottom-nav a {
+  color: var(--lg-muted);
+  transition: background-color 200ms ease, color 200ms ease;
+  border-radius: 999px;
+  padding: 6px 12px;
+}
+.bottom-nav a:hover, .bottom-nav a.active {
+  background-color: var(--lg-selection);
+  color: var(--lg-foreground);
 }
 
-/* حالت hover: براقیت قوی‌تر + نور نارنجی */
-.btn:hover,
-.back-link:hover,
-.bottom-nav a:hover,
-.bottom-nav a.active,
-.type-btn:hover,
-.type-btn.selected,
-.add-to-cart:hover,
-.checkout-btn:hover,
-.copy-btn:hover,
-.remove-btn:hover,
-.quantity-control button:hover,
-.modal-content button:hover,
-.sub-card:hover,
-.gift-card:hover,
-.offer-card:hover,
-.channel-item a:hover,
-.calendar-nav-btn:hover,
-.side-cat:hover,
-.password-box .btn-confirm:hover,
-.password-box .btn-cancel:hover {
-    background-image: linear-gradient(165deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.06) 45%, rgba(255, 106, 0, 0.10) 100%);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 10px 26px rgba(0, 0, 0, 0.42), 0 0 22px rgba(255, 106, 0, 0.14);
+/* انیمیشن morph و spinner — از glisse برای loading دکمه */
+.btn[data-morphing], .type-btn[data-morphing], .add-to-cart[data-morphing] { justify-content: flex-start; overflow: clip; white-space: nowrap; }
+.lg-button-spinner { opacity: var(--lg-spin, 1); scale: calc(0.5 + 0.5 * var(--lg-spin, 1)); }
+.lg-button-spinner[data-slide] { margin-inline-end: calc((var(--lg-spin, 1) - 1) * 20px); }
+.btn[data-loading], .add-to-cart[data-loading], .checkout-btn[data-loading] { cursor: default; pointer-events: none; }
+
+/* آیکون داخل دکمه — اندازه ثابت 20px مثل glisse */
+.btn > svg, .type-btn > svg, .add-to-cart > svg, .checkout-btn > svg { flex: none; width: 20px; height: 20px; }
+
+/* سازگاری راست‌به‌چپ — فاصله آیکون‌ها */
+.btn i, .back-link i { line-height: 1; }
+
+/* حالت‌های قبلی Webstyle که با tint تداخل داشت — پاکسازی */
+.btn-news:hover, .btn-shop:hover, .btn-team:hover, .btn-gallery:hover, .btn-webpc:hover, .btn-test:hover, .btn-status:hover { transform: none; }
+/* حفظ لرزش ظریف glisse به‌جای scale قدیمی */
+.btn:hover, .type-btn:hover, .add-to-cart:hover, .checkout-btn:hover { transform: none; }
+.btn:active, .type-btn:active, .add-to-cart:active, .checkout-btn:active { transform: translateY(1px) scale(0.98); }
+
+
+
+
+
+/* ============================================================
+   صفحات اختصاصی بازی‌ها (تولیدشده از games.json)
+   ============================================================ */
+a.game-card {
+    text-decoration: none;
+    color: inherit;
+    display: block;
 }
 
-/* حالت active: فشار نرم */
-.btn:active,
-.back-link:active,
-.bottom-nav a:active,
-.type-btn:active,
-.add-to-cart:active,
-.checkout-btn:active,
-.copy-btn:active,
-.sub-card:active,
-.gift-card:active,
-.offer-card:active {
-    transform: translateY(1px) scale(0.98);
-    box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.35), 0 2px 8px rgba(0, 0, 0, 0.3);
+.spec-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.6rem;
+    margin: 1rem 0;
+}
+.spec-grid > div {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 0.8rem;
+    padding: 0.6rem 0.8rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+.spec-grid span { font-size: 0.78rem; color: #aaa; }
+.spec-grid strong { font-size: 0.92rem; }
+
+.compare-title {
+    font-size: 1.05rem;
+    margin: 1.4rem 0 0.7rem;
 }
 
-/* فوکوس کیبورد */
-.btn:focus-visible,
-.back-link:focus-visible,
-.bottom-nav a:focus-visible,
-.type-btn:focus-visible,
-.add-to-cart:focus-visible,
-.checkout-btn:focus-visible,
-.copy-btn:focus-visible,
-.modal-content button:focus-visible,
-.quantity-control button:focus-visible,
-.remove-btn:focus-visible {
-    outline: 2px solid rgba(255, 106, 0, 0.85);
-    outline-offset: 2px;
+.version-compare {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 0.8rem;
 }
+.version-card {
+    border-radius: 1rem;
+    padding: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.03);
+}
+.version-card.copy {
+    border-color: rgba(255, 106, 0, 0.45);
+    background: rgba(255, 106, 0, 0.07);
+}
+.version-card h3 { font-size: 0.98rem; margin-bottom: 0.5rem; }
+.version-size {
+    font-weight: 800;
+    color: #ffaa00;
+    margin-bottom: 0.6rem;
+    line-height: 1.7;
+}
+.version-card ul,
+.feature-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    font-size: 0.88rem;
+    line-height: 1.8;
+    color: #ddd;
+}
+.version-card ul li::before { content: "• "; color: #ff6a00; }
+.feature-list li::before { content: "⭐ "; }
+
+.size-note {
+    font-size: 0.8rem;
+    color: #aaa;
+    line-height: 1.9;
+    margin-top: 0.7rem;
+}
+
+/* --- قاب مدرن کاور بازی (صفحات اختصاصی) --- */
+.cover-frame {
+    position: relative;
+    margin: 1rem 1rem 0;
+    border-radius: 1.25rem;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    background: linear-gradient(145deg, #1a1a2e, #0f0f1a);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 106, 0, 0.12), 0 8px 32px rgba(255, 106, 0, 0.12);
+}
+.cover-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 55%, rgba(5, 5, 12, 0.72) 100%);
+    pointer-events: none;
+}
+.cover-img {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.6s ease;
+}
+.game-detail:hover .cover-img { transform: scale(1.03); }
+.cover-badges {
+    position: absolute;
+    inset-inline: 0.9rem;
+    bottom: 0.8rem;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    align-items: center;
+}
+.cover-badge {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #fff;
+    padding: 0.32rem 0.7rem;
+    border-radius: 999px;
+    background: rgba(10, 10, 18, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px) saturate(1.3);
+    -webkit-backdrop-filter: blur(10px) saturate(1.3);
+}
+.cover-badge.price {
+    margin-inline-start: auto;
+    background: rgba(255, 106, 0, 0.82);
+    border-color: rgba(255, 255, 255, 0.25);
+}
+@media (max-width: 600px) {
+    .cover-frame { margin: 0.7rem 0.7rem 0; border-radius: 1rem; }
+    .cover-badge.price { margin-inline-start: 0; }
+}
+
+/* --- فیت مدرن تصویر کارت‌ها در فهرست بازی‌ها --- */
+.games-grid .img-container,
+.subscriptions-grid .img-container {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1rem 1rem 0 0;
+}
+.img-container .game-img {
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    display: block;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.5s ease;
+}
+.game-card:hover .img-container .game-img { transform: scale(1.05); }
+.img-container::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 62%, rgba(5, 5, 12, 0.45) 100%);
+    pointer-events: none;
+}
+
+/* --- گروه‌بندی دکمه‌های خرید (کپی‌خور / ظرفیتی) --- */
+.buy-group-label {
+    font-weight: 700;
+    font-size: 0.92rem;
+    margin: 0.9rem 0 0.45rem;
+    color: #ffaa00;
+}
+.version-compare.single { grid-template-columns: 1fr; }
+
+/* --- جریان خرید مرحله‌ای و دکمه‌های واقعی --- */
+button.type-btn {
+    font-family: inherit;
+    cursor: pointer;
+    color: inherit;
+}
+#stepVersion, #stepCapacity { margin-top: 0.4rem; }
+#buyBox .price-display { margin-top: 0.9rem; }
