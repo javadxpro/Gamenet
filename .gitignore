@@ -19,3 +19,9 @@ npm-debug.log*
 dist/
 build/
 coverage/
+
+# Game images — در شاخه جدا (origin/images) نگهداری می‌شوند تا کلون سبک بماند
+# برای دریافت عکس‌ها: git fetch origin images && git checkout origin/images -- images/
+# یا: git clone --no-checkout و sparse-checkout
+images/*
+!images/placeholder.svg

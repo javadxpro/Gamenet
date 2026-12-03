@@ -23,6 +23,25 @@ npx serve .
 
 > ✅ آفلاین: `vendor/fontawesome`, `vendor/vazirmatn` (فونت فارسی), `vendor/three`, `vendor/chartjs`, `vendor/jalali-moment` و `icons.svg` به‌صورت inline در هر HTML — هیچ CDN خارجی برای کارکرد اصلی لازم نیست. فقط لینک‌های اختیاری روبیکا/گوگل‌فوتوز برای تماس هستند که آفلاین فقط کلیک‌شان کار نمی‌کند.
 
+### 🖼️ عکس‌های بازی (چرا داخل این شاخه نیستند؟)
+
+تمام کاورهای باکیفیت بازی‌ها (نسخه اصلی که با AI کیفیت برده شده) در شاخه‌ی جدا **`origin/images`** نگهداری می‌شوند تا `git clone` این شاخه سبک بماند (~۳۵MB به‌جای ~۵۰۰MB).
+
+داخل این شاخه فقط `images/placeholder.svg` هست؛ بقیه عکس‌ها با دستور زیر می‌آیند (اختیاری، فقط برای نمایش محلی):
+
+```bash
+git fetch origin images
+git checkout origin/images -- images/
+```
+
+یا اگر فقط همین شاخه را می‌خواهی:
+
+```bash
+git clone --branch arena/14d66db3-gamenet --single-branch https://github.com/javadxpro/Gamenet.git --depth 1
+```
+
+> خود سایت بدون عکس هم بالا می‌آید (با `onerror` به `placeholder.svg` می‌افتد)، پس حتی بدون `images/` هم تست و دیپلوی نمی‌شکند.
+
 ### 🔧 نگهداری آفلاین
 
 - افزودن کتابخانه جدید؟ آن را در `vendor/` کپی کنید و به‌جای CDN به `vendor/...` ارجاع دهید — CI اجازه نمی‌دهد `https://cdnjs` یا `cdn.jsdelivr` جدید بدون وندور اضافه شود.

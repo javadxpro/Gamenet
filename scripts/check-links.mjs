@@ -48,6 +48,14 @@ for (const file of htmlFiles) {
     checked++;
     // try as-is, then with index.html appended (for folder refs)
     if (!existsSync(target) && !existsSync(join(target, 'index.html'))) {
+      // عکس‌های بازی عمداً در شاخه جدا (origin/images) هستند تا کلون سبک بماند
+      // روی این شاخه فقط placeholder.svg هست — نبودِ کاورها را به‌عنوان هشدار نشان بده، نه خطای فادح
+      const rel = decoded.replace(/\\/g, '/');
+      const isGameImage = rel.startsWith('images/') && rel !== 'images/placeholder.svg';
+      if (isGameImage) {
+        // در بخش media پایین هم هشدار می‌دهد؛ اینجا از شمارش broken صرف‌نظر کن
+        continue;
+      }
       broken++;
       const line = html.slice(0, m.index).split('\n').length;
       console.error(`✗ ${file}:${line}  →  ${m[1]}  (missing: ${target.replace(root + '/', '')})`);
