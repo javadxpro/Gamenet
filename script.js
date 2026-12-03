@@ -170,7 +170,7 @@ function renderCart() {
                     <div class="price-tag">${displayPrice(item)}</div>
                     <div style="display: flex; align-items: center; gap: 0.5rem;">
                         <button class="remove-btn" data-cart-action="remove" data-index="${index}" aria-label="حذف از سبد">
-                            <svg class="gi" aria-hidden="true"><use href="icons.svg#ic-trash"></use></svg>
+                            <svg class="gi" aria-hidden="true"><use href="#ic-trash"></use></svg>
                         </button>
                         <div class="quantity-control">
                             <button data-cart-action="dec" data-index="${index}" aria-label="کم کردن تعداد">-</button>
