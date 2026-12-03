@@ -11,10 +11,10 @@
 
     <title>آنالیز بازیکنان | تیم راه ابریشم</title>
     
-    <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
-    <link rel="stylesheet" href="vendor/vazirmatn/Vazirmatn-font-face.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
     <link rel="stylesheet" href="Webstyle.css?v=6">
-    <script src="vendor/chartjs/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
 <!-- INLINE ICONS for file:// offline (was icons.svg) -->
@@ -311,11 +311,11 @@
 
 <div class="container">
     <div class="team-header">
-        <div class="logo"><h1><svg class="gi" width="1.18em" height="1.18em" aria-hidden="true"><use href="#ic-chart"></use></svg> آنالیز بازیکنان راه ابریشم</h1></div>
-        <div class="team-badge"><svg class="gi" width="1.18em" height="1.18em" aria-hidden="true"><use href="#ic-trophy"></use></svg> لیگ خوزستان</div>
+        <div class="logo"><h1><svg class="gi" width="1.18em" height="1.18em" aria-hidden="true"><use href="icons.svg?v=6#ic-chart"></use></svg> آنالیز بازیکنان راه ابریشم</h1></div>
+        <div class="team-badge"><svg class="gi" width="1.18em" height="1.18em" aria-hidden="true"><use href="icons.svg?v=6#ic-trophy"></use></svg> لیگ خوزستان</div>
     </div>
 
-    <a href="team-info.html" class="back-link"><svg class="gi" width="1.18em" height="1.18em" aria-hidden="true"><use href="#ic-back"></use></svg> بازگشت به وضعیت تیم</a>
+    <a href="team-info.html" class="back-link"><svg class="gi" width="1.18em" height="1.18em" aria-hidden="true"><use href="icons.svg?v=6#ic-back"></use></svg> بازگشت به وضعیت تیم</a>
 
     <div class="filter-section">
         <button class="filter-btn active" data-filter="all">همه</button>
@@ -676,7 +676,7 @@ function renderPlayers(filter = 'all') {
                     </span>
                     <span class="player-pos">${player.pos}</span>
                     <span class="player-role">${player.role}</span>
-                    ${player.name === 'جواد' ? '<span class="badge-captain"><svg class="gi" width="1.18em" height="1.18em" aria-hidden="true"><use href="#ic-crown"></use></svg> کاپیتان</span>' : ''}
+                    ${player.name === 'جواد' ? '<span class="badge-captain"><svg class="gi" width="1.18em" height="1.18em" aria-hidden="true"><use href="icons.svg?v=6#ic-crown"></use></svg> کاپیتان</span>' : ''}
                     ${isSuspended ? '<span class="badge-suspended"><i class="fas fa-ban"></i> تعلیق</span>' : ''}
                     ${isGK && !isSuspended ? '<span class="badge-gk"><i class="fas fa-glove"></i> گلر</span>' : ''}
                 </div>
@@ -748,7 +748,7 @@ function renderPlayers(filter = 'all') {
                     </div>
                 ` : `
                     <div style="text-align:center; padding:0.5rem; color:#666; font-size:0.8rem;">
-                        <svg class="gi" width="1.18em" height="1.18em" aria-hidden="true"><use href="#ic-user-off"></use></svg> این بازیکن در تعلیق است
+                        <svg class="gi" width="1.18em" height="1.18em" aria-hidden="true"><use href="icons.svg?v=6#ic-user-off"></use></svg> این بازیکن در تعلیق است
                     </div>
                 `}
             </div>

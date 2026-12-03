@@ -43,6 +43,3 @@ jobs:
 
       - name: Buy-flow (platform/version/capacity) checks
         run: node scripts/check-buy-flow.mjs
-
-      - name: Offline (no CDN) check
-        run: node scripts/check-offline.mjs

@@ -22,7 +22,6 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const checkOnly = process.argv.includes('--check');
 
 const data = JSON.parse(readFileSync(resolve(root, 'games.json'), 'utf8'));
-const iconsSprite = readFileSync(resolve(root, 'icons.svg'), 'utf8');
 const available = data.games.filter(g => g.status === 'موجود');
 const unavailable = data.games.filter(g => g.status !== 'موجود');
 
@@ -63,17 +62,15 @@ function gamePage(game) {
     <link rel="icon" type="image/svg+xml" href="favicon.svg?v=6">
 
     <title>${esc(game.title)} | فروشگاه گیم نت</title>
-    <link rel="stylesheet" href="vendor/fontawesome/css/all.min.css">
-    <link rel="stylesheet" href="vendor/vazirmatn/Vazirmatn-font-face.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
     <link rel="stylesheet" href="Webstyle.css?v=6">
 </head>
 <body>
-<!-- INLINE ICONS for file:// offline (was icons.svg) -->
-${iconsSprite}
 <div class="container">
     <div class="main-header">
-        <div class="logo"><p class="logo-text"><svg class="gi" width="1.18em" height="1.18em" aria-hidden="true"><use href="#ic-store"></use></svg> فروشگاه گیم نت</p></div>
-        <a href="games.html" class="back-link"><svg class="gi" width="1.18em" height="1.18em" aria-hidden="true"><use href="#ic-back"></use></svg> همه بازی‌ها</a>
+        <div class="logo"><p class="logo-text"><svg class="gi" width="1.18em" height="1.18em" aria-hidden="true"><use href="icons.svg?v=6#ic-store"></use></svg> فروشگاه گیم نت</p></div>
+        <a href="games.html" class="back-link"><svg class="gi" width="1.18em" height="1.18em" aria-hidden="true"><use href="icons.svg?v=6#ic-back"></use></svg> همه بازی‌ها</a>
     </div>
 
     <div class="game-detail">
@@ -172,12 +169,12 @@ ${hasOriginal ? `
                 <div id="priceDisplay" class="price-display" style="display: none;"></div>
             </div>
 
-            <button id="addToCartBtn" class="add-to-cart" style="display: none;"><svg class="gi" width="1.18em" height="1.18em" aria-hidden="true"><use href="#ic-plus"></use></svg> افزودن به سبد خرید</button>
+            <button id="addToCartBtn" class="add-to-cart" style="display: none;"><svg class="gi" width="1.18em" height="1.18em" aria-hidden="true"><use href="icons.svg?v=6#ic-plus"></use></svg> افزودن به سبد خرید</button>
         </div>
     </div>
 
     <div class="contact-bar">
-        <svg class="gi" width="1.18em" height="1.18em" aria-hidden="true"><use href="#ic-phone"></use></svg> برای شرایط خرید و اطمینان از منبع تماس بگیرید:
+        <svg class="gi" width="1.18em" height="1.18em" aria-hidden="true"><use href="icons.svg?v=6#ic-phone"></use></svg> برای شرایط خرید و اطمینان از منبع تماس بگیرید:
         <a href="tel:${PHONE_TEL}">${PHONE_FA}</a> |
         <a href="tel:${PHONE2_TEL}">${PHONE2_FA}</a>
     </div>
@@ -188,11 +185,11 @@ ${hasOriginal ? `
 </div>
 
 <div class="bottom-nav">
-    <a href="shop-index.html"><svg class="gi" width="1.18em" height="1.18em" aria-hidden="true"><use href="#ic-home"></use></svg> خانه</a>
-    <a href="cart.html"><svg class="gi" width="1.18em" height="1.18em" aria-hidden="true"><use href="#ic-cart"></use></svg> سبد خرید</a>
-    <a href="offers.html"><svg class="gi" width="1.18em" height="1.18em" aria-hidden="true"><use href="#ic-gift"></use></svg> پیشنهادها</a>
-    <a href="games.html" class="active"><svg class="gi" width="1.18em" height="1.18em" aria-hidden="true"><use href="#ic-gamepad"></use></svg> بازی‌ها</a>
-    <a href="giftcard.html"><svg class="gi" width="1.18em" height="1.18em" aria-hidden="true"><use href="#ic-ticket"></use></svg> گیفت کارت</a>
+    <a href="shop-index.html"><svg class="gi" width="1.18em" height="1.18em" aria-hidden="true"><use href="icons.svg?v=6#ic-home"></use></svg> خانه</a>
+    <a href="cart.html"><svg class="gi" width="1.18em" height="1.18em" aria-hidden="true"><use href="icons.svg?v=6#ic-cart"></use></svg> سبد خرید</a>
+    <a href="offers.html"><svg class="gi" width="1.18em" height="1.18em" aria-hidden="true"><use href="icons.svg?v=6#ic-gift"></use></svg> پیشنهادها</a>
+    <a href="games.html" class="active"><svg class="gi" width="1.18em" height="1.18em" aria-hidden="true"><use href="icons.svg?v=6#ic-gamepad"></use></svg> بازی‌ها</a>
+    <a href="giftcard.html"><svg class="gi" width="1.18em" height="1.18em" aria-hidden="true"><use href="icons.svg?v=6#ic-ticket"></use></svg> گیفت کارت</a>
 </div>
 
 <script src="script.js?v=6"></script>
